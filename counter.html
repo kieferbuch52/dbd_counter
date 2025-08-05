@@ -2,61 +2,120 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>カウンター</title>
+  <title>DBD吊り数カウンター</title>
   <style>
-    .counter-box {
-      border: 2px solid black;
-      display: inline-block;
-      padding: 20px;
-      font-size: 24px;
-      font-family: sans-serif;
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
     }
+
+    .counter-box {
+      border: 2px solid #333;
+      border-radius: 8px;
+      background-color: #fff;
+      padding: 20px 30px;
+      width: 240px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
     .counter {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 10px 0;
+      margin: 12px 0;
     }
+
     .btn {
-      font-size: 24px;
+      font-size: 20px;
       width: 40px;
       height: 40px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ddd;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #bbb;
+    }
+
+    .value {
+      font-size: 20px;
+      font-weight: bold;
+      width: 40px;
+      text-align: center;
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .reset-btn:hover {
+      background-color: #c0392b;
     }
   </style>
 </head>
 <body>
 
-<div class="counter-box">
-  <div class="counter">
-    <button class="btn" onclick="changeCount(0, -1)">−</button>
-    <span id="count0">1</span>
-    <button class="btn" onclick="changeCount(0, 1)">＋</button>
-  </div>
-  <div class="counter">
-    <button class="btn" onclick="changeCount(1, -1)">−</button>
-    <span id="count1">2</span>
-    <button class="btn" onclick="changeCount(1, 1)">＋</button>
-  </div>
-  <div class="counter">
-    <button class="btn" onclick="changeCount(2, -1)">−</button>
-    <span id="count2">0</span>
-    <button class="btn" onclick="changeCount(2, 1)">＋</button>
-  </div>
-  <div class="counter">
-    <button class="btn" onclick="changeCount(3, -1)">−</button>
-    <span id="count3">1</span>
-    <button class="btn" onclick="changeCount(3, 1)">＋</button>
-  </div>
-</div>
+  <div class="counter-box">
+    <div class="counter">
+      <button class="btn" onclick="changeCount(0, -1)">−</button>
+      <span id="count0" class="value">1</span>
+      <button class="btn" onclick="changeCount(0, 1)">＋</button>
+    </div>
+    <div class="counter">
+      <button class="btn" onclick="changeCount(1, -1)">−</button>
+      <span id="count1" class="value">2</span>
+      <button class="btn" onclick="changeCount(1, 1)">＋</button>
+    </div>
+    <div class="counter">
+      <button class="btn" onclick="changeCount(2, -1)">−</button>
+      <span id="count2" class="value">0</span>
+      <button class="btn" onclick="changeCount(2, 1)">＋</button>
+    </div>
+    <div class="counter">
+      <button class="btn" onclick="changeCount(3, -1)">−</button>
+      <span id="count3" class="value">1</span>
+      <button class="btn" onclick="changeCount(3, 1)">＋</button>
+    </div>
 
-<script>
-  const counts = [1, 2, 0, 1];
+    <button class="reset-btn" onclick="resetCounts()">リセット</button>
+  </div>
 
-  function changeCount(index, delta) {
-    counts[index] += delta;
-    document.getElementById(`count${index}`).textContent = counts[index];
-  }
-</script>
+  <script>
+    const counts = [1, 2, 0, 1];
+    const MIN = 0;
+    const MAX = 3;
+
+    function changeCount(index, delta) {
+      const newValue = counts[index] + delta;
+      if (newValue >= MIN && newValue <= MAX) {
+        counts[index] = newValue;
+        document.getElementById(`count${index}`).textContent = counts[index];
+      }
+    }
+
+    function resetCounts() {
+      for (let i = 0; i < counts.length; i++) {
+        counts[i] = 0;
+        document.getElementById(`count${i}`).textContent = '0';
+      }
+    }
+  </script>
 
 </body>
 </html>
