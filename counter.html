@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>カウンター</title>
+  <style>
+    .counter-box {
+      border: 2px solid black;
+      display: inline-block;
+      padding: 20px;
+      font-size: 24px;
+      font-family: sans-serif;
+    }
+    .counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .btn {
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="counter-box">
+  <div class="counter">
+    <button class="btn" onclick="changeCount(0, -1)">−</button>
+    <span id="count0">1</span>
+    <button class="btn" onclick="changeCount(0, 1)">＋</button>
+  </div>
+  <div class="counter">
+    <button class="btn" onclick="changeCount(1, -1)">−</button>
+    <span id="count1">2</span>
+    <button class="btn" onclick="changeCount(1, 1)">＋</button>
+  </div>
+  <div class="counter">
+    <button class="btn" onclick="changeCount(2, -1)">−</button>
+    <span id="count2">0</span>
+    <button class="btn" onclick="changeCount(2, 1)">＋</button>
+  </div>
+  <div class="counter">
+    <button class="btn" onclick="changeCount(3, -1)">−</button>
+    <span id="count3">1</span>
+    <button class="btn" onclick="changeCount(3, 1)">＋</button>
+  </div>
+</div>
+
+<script>
+  const counts = [1, 2, 0, 1];
+
+  function changeCount(index, delta) {
+    counts[index] += delta;
+    document.getElementById(`count${index}`).textContent = counts[index];
+  }
+</script>
+
+</body>
+</html>
